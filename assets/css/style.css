@@ -1,0 +1,186 @@
+:root{--navy:#102A56;--royal:#2563EB;--sky:#38BDF8;--ice:#EFF6FF;--bg:#F5F8FF;--text:#172554;--muted:#64748B;--grad:linear-gradient(120deg,#102A56,#2563EB,#38BDF8)}
+*{font-family:'Poppins',sans-serif}body{background:var(--bg);color:var(--text)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy);color:#fff;overflow-y:auto;z-index:100;transition:.25s}
+.brand{padding:22px;font-weight:700;font-size:1.25rem;letter-spacing:.5px;border-bottom:1px solid rgba(255,255,255,.08)}.brand i{color:var(--sky)}
+.sidebar nav{padding:12px}.sidebar a{display:flex;align-items:center;gap:12px;color:#cbd5e1;text-decoration:none;padding:10px 14px;border-radius:10px;margin-bottom:3px;font-size:.9rem;transition:.2s}
+.sidebar a:hover{background:rgba(255,255,255,.08);color:#fff}.sidebar a.active{background:var(--royal);color:#fff}
+.sidebar a.soon{opacity:.55;cursor:not-allowed}.sidebar a small{margin-left:auto;font-size:.65rem;background:rgba(255,255,255,.12);padding:1px 7px;border-radius:20px}
+.main{margin-left:250px;min-height:100vh}.topbar{display:flex;align-items:center;gap:12px;background:#fff;padding:14px 24px;box-shadow:0 1px 6px rgba(16,42,86,.06);position:sticky;top:0;z-index:50}
+.notif{position:absolute;top:-6px;right:-8px;font-size:.6rem}.content{padding:24px}
+.hero{background:var(--grad);color:#fff;border-radius:18px;padding:28px;margin-bottom:24px}.hero h3{font-weight:700}.hero p{opacity:.9;margin:0}
+.stat{background:#fff;border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 10px rgba(16,42,86,.06);transition:.2s;height:100%}
+.stat:hover{transform:translateY(-3px)}.stat>i{font-size:1.6rem;width:48px;height:48px;border-radius:12px;background:var(--ice);color:var(--royal);display:grid;place-items:center}
+.stat small{color:var(--muted)}.stat h4{margin:0;font-weight:700;font-size:1.25rem}.stat.grad{background:var(--grad);color:#fff}.stat.grad small{color:#e0f2fe}.stat.grad>i{background:rgba(255,255,255,.2);color:#fff}
+.cardx{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(16,42,86,.06);height:100%}.cardx h6{font-weight:600;margin-bottom:14px}
+.cardx .item{padding:10px 0;border-bottom:1px solid var(--ice)}.cardx .item:last-child{border:0}.cardx .item small{color:var(--muted)}
+.btn-primary,.btn-grad{background:var(--grad);border:0;color:#fff}.btn-primary:hover{filter:brightness(1.08)}
+.langcard{border-radius:16px;padding:22px;color:#fff;height:100%}.langcard.eng{background:linear-gradient(120deg,#2563EB,#38BDF8)}.langcard.arb{background:linear-gradient(120deg,#102A56,#2563EB)}
+.langcard h5{font-weight:700}.langcard .when{background:rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;display:inline-block;margin-top:8px}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}.login-left{background:var(--grad);color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:center}
+.login-left h1{font-weight:700}.login-right{display:flex;align-items:center;justify-content:center;padding:40px;background:#fff}.login-box{width:100%;max-width:380px}
+@media(max-width:991px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none}.main{margin-left:0}.login-wrap{grid-template-columns:1fr}.login-left{padding:36px}.login-left svg{display:none}}
+
+/* Dasbor per bahasa */
+.hero{position:relative;overflow:hidden}.hero-ico{font-size:4rem;opacity:.25}
+.hero.eng{background:linear-gradient(120deg,#102A56,#2563EB,#38BDF8)}
+.hero.arb{background:linear-gradient(120deg,#064E3B,#0F766E,#D4A017)}
+.theme-arb .stat.grad{background:linear-gradient(120deg,#064E3B,#0F766E,#D4A017)}.theme-arb .stat>i{background:#ECFDF5;color:#0F766E}
+.theme-arb .btn-primary{background:linear-gradient(120deg,#064E3B,#0F766E)}
+.theme-arb .quick-ico,.theme-arb .text-primary{color:#0F766E!important}
+.lang-tabs .nav-link{color:var(--text);background:#fff;margin-right:8px;box-shadow:0 1px 6px rgba(16,42,86,.06)}
+.lang-tabs .nav-link.active{background:var(--grad);color:#fff}
+
+/* v3: breadcrumb, footer, pagination, panel QRIS */
+.breadcrumb{--bs-breadcrumb-divider-color:var(--muted)}.breadcrumb a{text-decoration:none}
+.app-footer{padding:16px 24px;text-align:center;color:var(--muted);font-size:.8rem}
+.pagination .page-link{color:var(--royal)}.pagination .active .page-link{background:var(--royal);border-color:var(--royal);color:#fff}
+.qris-box{background:#fff;border:2px dashed #DC3545;border-radius:14px;padding:12px;text-align:center}
+.qris-box img{max-width:240px;width:100%}.sim-badge{background:#DC3545;color:#fff;border-radius:6px;padding:2px 10px;font-weight:700;font-size:.8rem}
+.table thead th{white-space:nowrap}.cardx form .form-label{margin-bottom:.25rem}
+
+/* Dashboard mahasiswa: tampilan khusus, tanpa mengubah panel admin/pengurus. */
+.student-dashboard{--student-ink:#1e2b4a;--student-muted:#71809b}
+.student-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;padding:30px 34px;margin:4px 0 28px;border-radius:22px;color:#fff;background:linear-gradient(115deg,#17356f 0%,#315fc4 58%,#5ba9e8 100%);box-shadow:0 12px 30px rgba(38,83,160,.16)}
+.student-welcome:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:110px;top:-150px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.student-welcome-copy{position:relative;z-index:1;max-width:690px}.student-eyebrow,.student-kicker{font-size:.68rem;font-weight:700;letter-spacing:1.3px}.student-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:30px;background:rgba(255,255,255,.14);color:#eaf4ff}.student-welcome h2{font-size:clamp(1.55rem,3vw,2.15rem);font-weight:700;margin:14px 0 8px}.student-welcome p{max-width:590px;color:#e5efff;margin:0;line-height:1.7;font-size:.9rem}.student-welcome-meta{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px;font-size:.78rem;color:#f1f6ff}.student-welcome-meta span{display:inline-flex;align-items:center;gap:7px}.student-welcome-art{position:relative;z-index:1;min-width:165px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:#eaf4ff;font-size:.78rem;font-weight:500}.student-welcome-art i{font-size:4.2rem;line-height:1;opacity:.9}
+.student-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.student-section-head h5{font-size:1.08rem;font-weight:700;color:var(--student-ink);margin:4px 0 0}.student-kicker{color:#7186aa}.student-section-note{font-size:.76rem;color:var(--student-muted)}
+.student-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.student-action{display:flex;align-items:center;gap:12px;min-width:0;padding:15px;background:#fff;border:1px solid #e8eef8;border-radius:15px;text-decoration:none;color:var(--student-ink);box-shadow:0 3px 12px rgba(26,52,98,.045);transition:transform .18s,border-color .18s,box-shadow .18s}.student-action:hover{transform:translateY(-3px);border-color:#cbdaf5;box-shadow:0 9px 20px rgba(26,52,98,.09);color:var(--student-ink)}.student-action-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;font-size:1.2rem}.student-action-icon.blue{background:#eaf1ff;color:#3567c8}.student-action-icon.purple{background:#f1edff;color:#7654c8}.student-action-icon.green{background:#e8f8f0;color:#16865d}.student-action-icon.orange{background:#fff3e6;color:#d8892d}.student-action-icon.pink{background:#ffedf3;color:#cf5b83}.student-action-icon.cyan{background:#e7f7fb;color:#218ba5}.student-action-text{display:flex;flex-direction:column;min-width:0;gap:3px}.student-action-text b{font-size:.84rem}.student-action-text small{font-size:.7rem;color:var(--student-muted)}.student-action-arrow{margin-left:auto;color:#9aabc4;font-size:.85rem}
+.student-stat-grid .stat{border:1px solid #edf1f8;box-shadow:0 3px 12px rgba(26,52,98,.045);padding:16px}.student-stat-grid .stat.grad{background:linear-gradient(120deg,#244d9b,#4776d8)}.student-stat-grid .stat h4{font-size:1.22rem}.student-schedule-card{height:100%;padding:20px;border:1px solid #e8eef8;border-radius:17px;background:#fff;box-shadow:0 3px 12px rgba(26,52,98,.045)}.student-schedule-card.eng{border-top:3px solid #4382df}.student-schedule-card.arb{border-top:3px solid #1b9a83}.student-schedule-label{font-size:.62rem;font-weight:700;letter-spacing:1px;color:#8492a9}.student-schedule-card h6{font-weight:700;color:#243454;margin:7px 0 0}.student-schedule-card p{font-size:.78rem;color:var(--student-muted);margin:12px 0}.student-language-pill{font-size:.68rem;font-weight:600;padding:5px 9px;border-radius:30px;background:#eef4ff;color:#3866b2}.student-schedule-detail{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.75rem;color:#52627d}.student-schedule-detail i{color:#5b7fc2}.student-attendance-chip{display:inline-flex;align-items:center;gap:6px;margin-top:13px;padding:6px 10px;border-radius:30px;background:#eaf8f1;color:#18835a;font-size:.7rem;font-weight:600}.student-view-link{font-size:.76rem;text-decoration:none;color:#3567c8;font-weight:600}.student-chart-wrap{min-height:190px;position:relative}.student-dashboard .cardx{border:1px solid #edf1f8;box-shadow:0 3px 12px rgba(26,52,98,.045)}.student-empty{display:flex;align-items:center;gap:12px;padding:17px;border:1px dashed #d8e2f1;border-radius:13px;color:#71809b}.student-empty>i{font-size:1.35rem;color:#4776d8}.student-empty p{margin:3px 0 0;font-size:.76rem}
+@media(max-width:1100px){.student-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:575px){.student-welcome{padding:23px 20px}.student-welcome-art{display:none}.student-section-note{display:none}.student-actions{grid-template-columns:1fr 1fr;gap:9px}.student-action{padding:12px 10px;gap:9px}.student-action-icon{width:37px;height:37px;flex-basis:37px}.student-action-text small{font-size:.64rem}.student-stat-grid .stat{padding:13px}.student-stat-grid .stat>i{width:39px;height:39px;font-size:1.25rem}}
+
+/* ===== Versi ringkas: absensi langsung, tugas, surat izin, bahasa Arab ===== */
+.nav-pills .nav-link{color:var(--text);background:#fff;border:1px solid #e2e8f0;font-size:.85rem;padding:7px 14px}
+.nav-pills .nav-link.active{background:var(--royal);border-color:var(--royal);color:#fff}
+.theme-arb .nav-pills .nav-link.active{background:#0F766E;border-color:#0F766E}
+
+.ar{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-size:1.3em;line-height:1.5;font-weight:600}
+.hero .hero-ar{font-family:'Noto Naskh Arabic','Amiri',serif;font-size:1.6rem;line-height:1.5;margin:0 0 2px;opacity:.95}
+.hero h3{margin-bottom:6px}.hero .hero-sub{font-size:.9rem;opacity:.92}.hero small{display:block;margin-top:6px}
+
+.absen-card{height:auto}
+.absen-list{border:1px solid var(--ice);border-radius:12px;overflow:hidden;max-height:520px;overflow-y:auto}
+.absen-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--ice);background:#fff}
+.absen-row:last-child{border-bottom:0}.absen-row:nth-child(even){background:#fafcff}
+.absen-nama{display:flex;flex-direction:column;min-width:0}.absen-nama b{font-size:.88rem;font-weight:600}.absen-nama small{color:var(--muted);font-size:.72rem}
+.absen-pilih .btn{min-width:40px;font-weight:600}
+.absen-mulai{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 12px}
+
+.todo-link{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--ice);text-decoration:none;color:var(--text);font-size:.9rem}
+.todo-link:last-child{border-bottom:0}.todo-link:hover{color:var(--royal)}
+.todo-link .badge{font-size:.78rem}
+
+.tugas-item{border:1px solid #e8eef8;border-radius:13px;padding:14px;margin-bottom:12px;background:#fff}
+.tugas-item:last-child{margin-bottom:0}
+.tugas-item h6{font-size:.92rem;margin:0 0 2px}.tugas-item .meta{font-size:.76rem;color:var(--muted)}
+.tugas-item details>summary{cursor:pointer;list-style:none}.tugas-item details>summary::-webkit-details-marker{display:none}
+.kumpul-form{background:#f8fafc;border:1px solid #e8eef8;border-radius:12px;padding:12px;margin-top:10px}
+
+.surat-prev{font-family:"Times New Roman",Times,serif;font-size:.86rem;line-height:1.5;border:1px solid #e5e7eb;border-radius:10px;padding:18px;background:#fffef9}
+.surat-prev .kop{text-align:center;border-bottom:2px double #111;padding-bottom:6px;margin-bottom:10px;font-size:.82rem}
+.surat-prev h6{text-align:center;text-decoration:underline;font-size:.84rem;font-weight:700;margin-bottom:10px}
+.surat-prev table td{padding:0 6px 0 0;font-size:.84rem}.surat-prev p{margin-bottom:6px}
+
+
+/* Absensi: pilihan status lebih jelas dan nyaman disentuh */
+.absen-card .absen-list,
+#absenMenuForm .absen-list{max-height:620px}
+.absen-row{padding:12px 14px;gap:14px}
+.absen-nama b{font-size:.95rem}
+.absen-nama small{font-size:.78rem}
+.absen-pilih{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.absen-option{min-width:82px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  padding:9px 12px;font-size:.88rem;font-weight:700;border-radius:10px!important;cursor:pointer}
+.absen-all,.absen-save{min-height:46px;padding:10px 18px;font-size:.92rem;font-weight:700;border-radius:10px}
+.absen-count{font-weight:600}
+.absen-menu-head,.absen-menu-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.absen-menu-head>div{display:flex;flex-direction:column;gap:3px}
+.absen-menu-head small{color:var(--muted)}
+.absen-menu-foot{margin:14px 0 0}
+.absen-save:disabled{cursor:not-allowed;opacity:.5}
+@media(max-width:575px){
+  .absen-row{align-items:flex-start;flex-direction:column;gap:10px}
+  .absen-pilih{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .absen-option{width:100%;min-height:46px}
+  .absen-menu-head,.absen-menu-foot{align-items:stretch;flex-direction:column}
+  .absen-menu-head .absen-all,.absen-menu-foot .absen-save{width:100%}
+  .absen-count{text-align:center}
+  .absen-card .d-flex.justify-content-between.align-items-center.mt-3{align-items:stretch!important;flex-direction:column;gap:10px}
+}
+
+.absen-card select.form-select{min-height:44px;min-width:220px;font-size:.9rem}
+.absen-mulai .btn{min-height:42px;padding:9px 14px;font-weight:600}
+
+
+/* Penyempurnaan absensi Pengurus dan Admin */
+.attendance-filter{display:flex;align-items:end;flex-wrap:wrap;gap:14px;padding:16px;background:#f8faff;border:1px solid #e4ecf8;border-radius:14px}
+.attendance-filter-field{display:flex;flex:1 1 230px;flex-direction:column;gap:6px;min-width:0}
+.attendance-filter-field label{font-size:.78rem;font-weight:700;color:#405477}
+.attendance-filter-field .form-select{min-height:46px;border-radius:10px;border-color:#d7e1f0;font-size:.9rem}
+.absen-menu-head{padding:14px 16px;background:#f8faff;border:1px solid #e5edf8;border-radius:13px}
+.absen-menu-head b{font-size:1rem;color:#1d3156}
+.absen-menu-head small{font-size:.78rem}
+.absen-menu-foot{padding-top:12px;border-top:1px solid #e8eef8}
+#absenMenuForm .absen-option{min-width:92px;min-height:48px;padding:10px 14px;font-size:.9rem}
+#absenMenuForm .absen-row{min-height:76px}
+#absenMenuForm .absen-all,#absenMenuForm .absen-save{min-height:48px;padding:11px 20px;font-size:.92rem}
+#absenMenuForm .absen-save:disabled{opacity:.55}
+@media(max-width:575px){
+ .attendance-filter{align-items:stretch;flex-direction:column;gap:10px;padding:13px}
+ .attendance-filter-field{flex-basis:auto;width:100%}
+ #absenMenuForm .absen-option{min-height:48px;min-width:0}
+ #absenMenuForm .absen-menu-head{padding:13px}
+}
+
+/* Panel Ustazah: kartu perizinan yang lebih lapang dan aksi mudah disentuh */
+.izin-management-intro{padding:18px 20px;margin-bottom:18px;border:1px solid #dce8f8;border-radius:16px;background:linear-gradient(115deg,#f1f7ff,#fff)}
+.izin-management-intro>div{display:flex;align-items:center;gap:14px}
+.izin-intro-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:15px;background:#e0edff;color:#1d4ed8;font-size:1.55rem}
+.izin-management-intro h4{font-size:1.08rem;font-weight:800;margin:0 0 4px;color:#18345f}
+.izin-management-intro p{margin:0;color:#64748b;font-size:.88rem}
+.izin-request-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.izin-request-card{padding:19px;border:1px solid #e1eaf6;border-radius:17px;background:#fff;box-shadow:0 5px 18px rgba(31,65,114,.06);min-width:0}
+.izin-request-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.izin-request-top h5{font-size:1.08rem;font-weight:800;color:#1e3152;margin:9px 0 7px}
+.izin-type-pill{display:inline-flex;padding:5px 11px;border-radius:30px;font-size:.74rem;font-weight:800;background:#e8f1ff;color:#2456a6}
+.izin-type-pill.pending{background:#fff4d8;color:#946200}.izin-type-pill.rejected{background:#fee8e8;color:#b42318}.izin-type-pill.approved{background:#e2f7ed;color:#147548}
+.izin-request-meta{display:flex;flex-wrap:wrap;gap:8px 14px;color:#718096;font-size:.8rem}
+.izin-request-status{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}.izin-request-status strong{font-size:.75rem;color:#52647f}
+.izin-reason-box{margin:16px 0;padding:13px 15px;background:#f7f9fd;border:1px solid #edf1f7;border-radius:12px}
+.izin-reason-box small{font-size:.68rem;letter-spacing:.06em;font-weight:800;color:#75849a}.izin-reason-box p{margin:5px 0 0;color:#293b59;font-size:.9rem;line-height:1.55;overflow-wrap:anywhere}
+.izin-request-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:13px;border-top:1px solid #edf1f7}
+.izin-request-bottom>div:first-child{display:flex;flex-direction:column;gap:3px}.izin-request-bottom>div:first-child small{font-size:.73rem;color:#718096}.izin-request-bottom>div:first-child b{font-size:1.02rem;color:#1e3152}
+.izin-request-actions{display:flex;flex-direction:column;gap:9px;align-items:stretch;min-width:min(100%,230px)}
+.izin-action-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:47px;padding:11px 16px;border-radius:11px;font-size:.88rem;font-weight:800;white-space:normal}
+.izin-approve{background:#15804b;border:1px solid #15804b;color:#fff}.izin-approve:hover{background:#11683e;color:#fff}
+.izin-reject{background:#fff;border:1px solid #dc6464;color:#bd3030}.izin-reject:hover{background:#fff1f1;color:#a52222}
+.izin-reject-form{display:flex;flex-direction:column;gap:7px}.izin-reject-input{min-height:43px;border-radius:10px;font-size:.83rem;padding:9px 12px}
+.izin-empty-state{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:42px 18px;border:1px dashed #cbd8e9;border-radius:15px;background:#fafcff;text-align:center;color:#718096}
+.izin-empty-state>i{font-size:2rem;color:#8aa6ce}.izin-empty-state b{font-size:.98rem;color:#344968}.izin-empty-state span{font-size:.82rem}
+@media(max-width:575px){.izin-management-intro{padding:15px}.izin-intro-icon{width:46px;height:46px;flex-basis:46px}.izin-request-card{padding:15px}.izin-request-top{gap:8px}.izin-request-bottom{align-items:stretch;flex-direction:column}.izin-request-actions{width:100%;min-width:0}.izin-action-btn{width:100%;min-height:49px}.izin-request-status{font-size:.8rem}}
+
+
+/* v12 — Redesain daftar absensi Admin/Pengurus: lega, konsisten, mudah disentuh */
+.attendance-page{display:block;width:100%;min-width:0}
+.attendance-session-banner{display:flex;align-items:center;gap:16px;padding:20px;margin:4px 0 24px;border:1px solid #e3ebf7;border-radius:18px;background:linear-gradient(120deg,#f5f8ff 0%,#fff 72%);box-shadow:0 5px 18px rgba(31,65,120,.045)}
+.attendance-session-icon{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;border-radius:16px;background:#e8f0ff;color:#2860c5;font-size:1.55rem}
+.attendance-session-copy{min-width:0;flex:1}.attendance-eyebrow{display:block;margin-bottom:4px;color:#7890b3;font-size:.66rem;font-weight:800;letter-spacing:1.15px}
+.attendance-session-copy h3{margin:0 0 8px;color:#18345f;font-size:1.15rem;font-weight:800;line-height:1.3}
+.attendance-session-copy p{display:flex;flex-wrap:wrap;gap:7px 16px;margin:0;color:#64748b;font-size:.8rem}.attendance-session-copy p span{display:inline-flex;align-items:center;gap:6px}.attendance-session-copy p i{color:#4776c9}
+.attendance-all{flex:0 0 auto;min-height:48px;padding:11px 17px;border:0;border-radius:12px;background:#e8f7ef;color:#14794c;font-size:.86rem;font-weight:750;box-shadow:inset 0 0 0 1px #c9ead8}.attendance-all:hover{background:#d8f1e4;color:#106b42}
+.attendance-roster-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.attendance-roster-heading h4{margin:0 0 4px;color:#1c3155;font-size:1rem;font-weight:800}.attendance-roster-heading p{margin:0;color:#8190a7;font-size:.78rem}
+.attendance-total{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:30px;background:#f1f5fb;color:#506582;font-size:.76rem;font-weight:700;white-space:nowrap}
+.attendance-roster{display:grid;gap:11px}.attendance-student{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0;padding:16px 18px;border:1px solid #e7edf6;border-radius:15px;background:#fff;box-shadow:0 3px 12px rgba(31,65,120,.035);transition:border-color .15s,box-shadow .15s}.attendance-student:hover{border-color:#cbdaf0;box-shadow:0 6px 16px rgba(31,65,120,.07)}
+.attendance-student-identity{display:flex;align-items:center;gap:13px;min-width:0;flex:1}.attendance-avatar{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#edf3ff;color:#315fae;font-size:1rem;font-weight:800}
+.attendance-student-copy{display:flex;flex-direction:column;gap:5px;min-width:0}.attendance-student-copy>b{color:#1e3153;font-size:.92rem;font-weight:750;line-height:1.35;overflow-wrap:anywhere}.attendance-student-copy>small{display:flex;flex-wrap:wrap;gap:4px 12px;color:#8190a7;font-size:.74rem}.attendance-student-copy>em{display:inline-flex;align-items:center;gap:5px;color:#138354;font-size:.7rem;font-style:normal;font-weight:700}
+.attendance-status-group{display:grid;grid-template-columns:repeat(4,minmax(78px,1fr));gap:7px;flex:0 1 420px}.attendance-status{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:9px 11px;border:1.5px solid #e1e8f2;border-radius:11px;background:#fff;color:#62738d;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s}.attendance-status:hover{transform:translateY(-1px)}.attendance-status i{font-size:.95rem}
+#absenMenuForm .btn-check:checked+.attendance-status-hadir{background:#eaf8f0;border-color:#27a36a;color:#14794c}#absenMenuForm .btn-check:checked+.attendance-status-izin{background:#eaf6ff;border-color:#3298d5;color:#176da5}#absenMenuForm .btn-check:checked+.attendance-status-sakit{background:#fff6e6;border-color:#e6a32d;color:#a96a08}#absenMenuForm .btn-check:checked+.attendance-status-alfa{background:#fff0f0;border-color:#e56b72;color:#bf343d}#absenMenuForm .btn-check:focus-visible+.attendance-status{outline:3px solid rgba(59,130,246,.2);outline-offset:2px}
+.attendance-savebar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:16px 18px;border:1px solid #e5edf8;border-radius:15px;background:#f8faff}.attendance-progress-copy{flex:1;min-width:0;color:#64748b;font-size:.8rem;font-weight:650}.attendance-progress{height:7px;max-width:360px;margin-top:8px;overflow:hidden;border-radius:10px;background:#e4ebf5}.attendance-progress span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#2865c7,#45a7e8);transition:width .2s}
+.attendance-save{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(110deg,#214f9d,#3986d6);color:#fff;font-size:.9rem;font-weight:800;box-shadow:0 5px 12px rgba(40,94,174,.16)}.attendance-save:hover:not(:disabled){filter:brightness(1.06);color:#fff;transform:translateY(-1px)}.attendance-save:disabled{background:#aebbd0;box-shadow:none;color:#fff;opacity:.8;cursor:not-allowed}
+@media(max-width:900px){.attendance-student{align-items:stretch;flex-direction:column;gap:13px}.attendance-status-group{width:100%;flex-basis:auto}}
+@media(max-width:575px){.attendance-session-banner{align-items:flex-start;flex-wrap:wrap;padding:15px;gap:12px}.attendance-session-icon{width:46px;height:46px;flex-basis:46px;border-radius:13px;font-size:1.3rem}.attendance-session-copy{flex-basis:calc(100% - 60px)}.attendance-session-copy h3{font-size:1rem}.attendance-session-copy p{gap:6px 10px;font-size:.73rem}.attendance-all{width:100%}.attendance-roster-heading{align-items:flex-start}.attendance-roster-heading p{max-width:230px}.attendance-student{padding:14px}.attendance-status-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.attendance-status{min-height:50px;font-size:.85rem}.attendance-savebar{align-items:stretch;flex-direction:column;padding:14px}.attendance-progress{max-width:none}.attendance-save{width:100%}}
+
+/* Filter absensi: cegah select melebar keluar dari kartu */
+.attendance-filter{width:100%;box-sizing:border-box;align-items:stretch}
+.attendance-filter-field{flex:1 1 260px;width:100%;max-width:100%}
+.attendance-filter-field .form-select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
